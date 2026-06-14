@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FACE — РЕЙМАН</title>
+    <title>FACE вЂ” ГђГ…Г‰ГЊГЂГЌ</title>
     <style>
         * {
             box-sizing: border-box;
@@ -23,14 +23,14 @@
             position: relative;
         }
 
-        /* Полноэкранный задний фон с твоей картинкой */
+        /* ГЏГ®Г«Г­Г®ГЅГЄГ°Г Г­Г­Г»Г© Г§Г Г¤Г­ГЁГ© ГґГ®Г­ Г± ГІГўГ®ГҐГ© ГЄГ Г°ГІГЁГ­ГЄГ®Г© */
         .bg-image {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            /* Ссылка на отправленное тобой изображение */
+            /* Г‘Г±Г»Г«ГЄГ  Г­Г  Г®ГІГЇГ°Г ГўГ«ГҐГ­Г­Г®ГҐ ГІГ®ГЎГ®Г© ГЁГ§Г®ГЎГ°Г Г¦ГҐГ­ГЁГҐ */
             background-image: url('https://googleusercontent.com');
             background-size: cover;
             background-position: center;
@@ -38,7 +38,7 @@
             z-index: 1;
         }
 
-        /* Темное виньетирование поверх фото для читаемости текста */
+        /* Г’ГҐГ¬Г­Г®ГҐ ГўГЁГ­ГјГҐГІГЁГ°Г®ГўГ Г­ГЁГҐ ГЇГ®ГўГҐГ°Гµ ГґГ®ГІГ® Г¤Г«Гї Г·ГЁГІГ ГҐГ¬Г®Г±ГІГЁ ГІГҐГЄГ±ГІГ  */
         .bg-overlay {
             position: absolute;
             top: 0;
@@ -49,7 +49,7 @@
             z-index: 2;
         }
 
-        /* Главный контейнер с контентом */
+        /* ГѓГ«Г ГўГ­Г»Г© ГЄГ®Г­ГІГҐГ©Г­ГҐГ° Г± ГЄГ®Г­ГІГҐГ­ГІГ®Г¬ */
         .container {
             text-align: center;
             z-index: 3;
@@ -82,7 +82,7 @@
             text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
-        /* Стильная минималистичная кнопка */
+        /* Г‘ГІГЁГ«ГјГ­Г Гї Г¬ГЁГ­ГЁГ¬Г Г«ГЁГ±ГІГЁГ·Г­Г Гї ГЄГ­Г®ГЇГЄГ  */
         .btn-play {
             background: #9b2c2c;
             color: #ffffff;
@@ -113,22 +113,22 @@
 </head>
 <body>
 
-    <!-- Фоновые элементы -->
+    <!-- Г”Г®Г­Г®ГўГ»ГҐ ГЅГ«ГҐГ¬ГҐГ­ГІГ» -->
     <div class="bg-image"></div>
     <div class="bg-overlay"></div>
 
-    <!-- Контент -->
+    <!-- ГЉГ®Г­ГІГҐГ­ГІ -->
     <div class="container">
         <h1>FACE</h1>
-        <div class="subtitle">Рейман</div>
+        <div class="subtitle">ГђГҐГ©Г¬Г Г­</div>
         
-        <p class="instruction-text">нажми на кнопку чтоб играла музыка</p>
+        <p class="instruction-text">Г­Г Г¦Г¬ГЁ Г­Г  ГЄГ­Г®ГЇГЄГі Г·ГІГ®ГЎ ГЁГЈГ°Г Г«Г  Г¬ГіГ§Г»ГЄГ </p>
         
-        <!-- Кнопка Плей -->
+        <!-- ГЉГ­Г®ГЇГЄГ  ГЏГ«ГҐГ© -->
         <button class="btn-play" id="play-btn">PLAY</button>
     </div>
 
-    <!-- Скрытый плеер трека -->
+    <!-- Г‘ГЄГ°Г»ГІГ»Г© ГЇГ«ГҐГҐГ° ГІГ°ГҐГЄГ  -->
     <audio id="bg-audio" src="rayman.mp3" loop></audio>
 
     <script>
@@ -144,7 +144,7 @@
                     playBtn.style.borderColor = '#ffffff';
                     playBtn.style.boxShadow = '0 0 30px rgba(255, 255, 255, 0.4)';
                 }).catch(error => {
-                    alert('Ошибка: Положите музыкальный файл "rayman.mp3" в ту же папку на GitHub, где лежит этот index.html!');
+                    alert('ГЋГёГЁГЎГЄГ : ГЏГ®Г«Г®Г¦ГЁГІГҐ Г¬ГіГ§Г»ГЄГ Г«ГјГ­Г»Г© ГґГ Г©Г« "rayman.mp3" Гў ГІГі Г¦ГҐ ГЇГ ГЇГЄГі Г­Г  GitHub, ГЈГ¤ГҐ Г«ГҐГ¦ГЁГІ ГЅГІГ®ГІ index.html!');
                 });
             } else {
                 audio.pause();
