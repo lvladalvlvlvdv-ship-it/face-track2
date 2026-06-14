@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FACE — РЕЙМАН</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0b111e;
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Полноэкранный задний фон с твоей картинкой */
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Ссылка на отправленное тобой изображение */
+            background-image: url('https://googleusercontent.com');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) contrast(1.1);
+            z-index: 1;
+        }
+
+        /* Темное виньетирование поверх фото для читаемости текста */
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(11,17,30,0.85) 80%);
+            z-index: 2;
+        }
+
+        /* Главный контейнер с контентом */
+        .container {
+            text-align: center;
+            z-index: 3;
+            padding: 20px;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: 8px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            font-weight: 900;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .instruction-text {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Стильная минималистичная кнопка */
+        .btn-play {
+            background: #9b2c2c;
+            color: #ffffff;
+            border: 2px solid #e53e3e;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(229, 62, 62, 0.4);
+            transition: all 0.4s ease;
+        }
+
+        .btn-play:hover {
+            background: #ffffff;
+            color: #0b111e;
+            border-color: #ffffff;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-play:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые элементы -->
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Контент -->
+    <div class="container">
+        <h1>FACE</h1>
+        <div class="subtitle">Рейман</div>
+        
+        <p class="instruction-text">нажми на кнопку чтоб играла музыка</p>
+        
+        <!-- Кнопка Плей -->
+        <button class="btn-play" id="play-btn">PLAY</button>
+    </div>
+
+    <!-- Скрытый плеер трека -->
+    <audio id="bg-audio" src="rayman.mp3" loop></audio>
+
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const playBtn = document.getElementById('play-btn');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playBtn.textContent = 'PAUSE';
+                    playBtn.style.background = '#ffffff';
+                    playBtn.style.color = '#0b111e';
+                    playBtn.style.borderColor = '#ffffff';
+                    playBtn.style.boxShadow = '0 0 30px rgba(255, 255, 255, 0.4)';
+                }).catch(error => {
+                    alert('Ошибка: Положите музыкальный файл "rayman.mp3" в ту же папку на GitHub, где лежит этот index.html!');
+                });
+            } else {
+                audio.pause();
+                playBtn.textContent = 'PLAY';
+                playBtn.style.background = '#9b2c2c';
+                playBtn.style.color = '#ffffff';
+                playBtn.style.borderColor = '#e53e3e';
+                playBtn.style.boxShadow = '0 0 20px rgba(229, 62, 62, 0.4)';
+            }
+        });
+    </script>
+</body>
+</html>
